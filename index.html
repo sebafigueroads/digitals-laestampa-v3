@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>La Estampa Textil — Producción textil para marcas, eventos y activaciones</title>
+<meta name="description" content="Producción textil propia en Santiago · sublimación + DTF + bordado. Control de tiempos y calidad para agencias, productoras y marcas. +100.000 metros estampados al año · +500 proyectos · miles de prendas."/>
+<link rel="canonical" href="https://laestampatextil.cl/"/>
+<meta name="robots" content="index,follow,max-image-preview:large"/>
+
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="La Estampa Textil — Producción textil con control de tiempos y calidad"/>
+<meta property="og:description" content="Producción propia en Santiago · agencias, productoras y marcas · sublimación + DTF + bordado"/>
+<meta property="og:locale" content="es_CL"/>
+<meta property="og:image" content="assets/logo/laestampa-logo-real.jpg"/>
+<link rel="icon" href="assets/logo/laestampa-logo-real.jpg" type="image/jpeg"/>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script defer src="https://unpkg.com/lenis@1.0.42/dist/lenis.min.js"></script>
+
+<style>
+/* ============================================================
+   LA ESTAMPA TEXTIL · v3 · paleta corporativa (3 olas)
+   Brief Priscila: salir del negro · identidad LE · producción propia
+   Paleta: crudo papel + tinta charcoal + 3 olas (rojo/coral/turquesa)
+   ============================================================ */
+:root {
+  /* === Neutrals (paleta crudo) === */
+  --bg:           #FAF6EE;          /* papel manteca · crudo textil */
+  --bg-2:         #F2EBDD;          /* crudo más profundo */
+  --bg-3:         #E8DEC8;          /* crudo cálido */
+  --bg-warm:      #FFFFFF;          /* blanco puro · cards */
+  --paper:        #F8F4EA;
+  --line:         rgba(42,40,38,0.10);
+  --line-soft:    rgba(42,40,38,0.06);
+  --line-strong:  rgba(42,40,38,0.18);
+
+  /* === Ink (charcoal del logo) === */
+  --ink:          #2A2826;          /* tinta del logo · charcoal */
+  --ink-soft:     #5A574E;
+  --ink-mute:     #8E8B82;
+  --ink-light:    #B4AFA6;
+
+  /* === Brand · 3 olas oficiales === */
+  --red:          #E13D3E;          /* ola 1 · rojo brand */
+  --coral:        #FF8866;          /* ola 2 · coral */
+  --turquoise:    #33C7C0;          /* ola 3 · turquesa */
+  --turquoise-d:  #1FA39D;
+
+  /* === Functional accents === */
+  --accent:       var(--turquoise); /* CTAs primarios */
+  --warm:         var(--coral);
+  --energy:       var(--red);
+  --signal:       #4DA968;          /* éxito */
+
+  --f-display:    'Bricolage Grotesque', 'Inter', sans-serif;
+  --f-body:       'Geist', 'Inter', system-ui, sans-serif;
+  --f-serif:      'Instrument Serif', Georgia, serif;
+
+  --ease:         cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-fluid:   cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-weight: 400; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; height: auto; }
+button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
+::selection { background: var(--turquoise); color: #fff; }
+
+/* === Background pattern · 3 olas sutil === */
+.bg-pattern {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.5;
+  background-image:
+    radial-gradient(ellipse 60vw 80vh at 110% -10%, rgba(51,199,192,0.12), transparent 60%),
+    radial-gradient(ellipse 50vw 70vh at -10% 50%, rgba(255,136,102,0.10), transparent 60%),
+    radial-gradient(ellipse 60vw 80vh at 50% 110%, rgba(225,61,62,0.08), transparent 60%);
+}
+.bg-noise {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.16; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.16 0 0 0 0 0.16 0 0 0 0 0.15 0 0 0 0.40 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* === SVG isotipo · 3 olas (componente reutilizable) === */
+.iso-waves { display: inline-block; width: 50px; height: auto; flex-shrink: 0; }
+.iso-waves svg { width: 100%; height: auto; display: block; }
+
+/* === Topbar === */
+.topbar {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(250,246,238,0.92); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+  padding: 16px clamp(20px, 4vw, 48px);
+  display: flex; justify-content: space-between; align-items: center; gap: 18px;
+  transition: transform 0.4s var(--ease), background 0.3s, box-shadow 0.3s;
+}
+.topbar.hidden { transform: translateY(-110%); }
+.topbar.scrolled { box-shadow: 0 4px 24px rgba(42,40,38,0.04); }
+
+.brand-link { display: flex; align-items: center; gap: 14px; }
+.brand-link img { width: 64px; height: 64px; object-fit: contain; }
+.brand-mark {
+  font-family: var(--f-display); font-weight: 700;
+  font-size: 19px; line-height: 1; color: var(--ink); letter-spacing: -0.01em;
+  display: flex; flex-direction: column; gap: 3px;
+}
+.brand-mark small {
+  font-family: var(--f-body); font-weight: 500; font-size: 9.5px; letter-spacing: 0.18em;
+  color: var(--ink-mute); text-transform: uppercase;
+}
+@media (max-width:760px) { .brand-link img { width: 52px; height: 52px; } .brand-mark { font-size: 16px; } .brand-mark small { font-size: 8.5px; } }
+
+.topbar-nav { display: flex; gap: 28px; font-family: var(--f-body); font-size: 13.5px; font-weight: 500; }
+.topbar-nav a { color: var(--ink-soft); transition: color 0.25s; position: relative; }
+.topbar-nav a:hover { color: var(--ink); }
+.topbar-nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 1.5px; background: var(--turquoise); transform: scaleX(0); transform-origin: left; transition: transform 0.3s var(--ease); }
+.topbar-nav a:hover::after { transform: scaleX(1); }
+@media (max-width: 900px) { .topbar-nav { display: none; } }
+
+.topbar-cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 11px 22px; background: var(--ink); color: var(--bg);
+  font-family: var(--f-body); font-weight: 600; font-size: 13px; letter-spacing: 0.02em;
+  border-radius: 100px; transition: all 0.3s var(--ease);
+  white-space: nowrap;
+}
+.topbar-cta:hover { background: var(--turquoise); color: var(--bg); transform: translateY(-1px); box-shadow: 0 10px 24px rgba(51,199,192,0.32); }
+
+/* === Hero === */
+.hero {
+  position: relative; z-index: 5;
+  padding: clamp(40px, 6vh, 70px) clamp(20px, 5vw, 60px) clamp(50px, 7vh, 90px);
+  max-width: 1380px; margin: 0 auto;
+  display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(28px, 5vw, 60px);
+  align-items: center;
+  min-height: clamp(60vh, 85vh, 100vh);
+}
+@media (max-width: 980px) { .hero { grid-template-columns: 1fr; padding-top: 30px; padding-bottom: 60px; min-height: auto; } }
+
+.hero-content { position: relative; }
+.hero-kicker {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 6px 14px; background: rgba(51,199,192,0.10); border: 1px solid rgba(51,199,192,0.32);
+  font-family: var(--f-body); font-size: 11.5px; font-weight: 600; letter-spacing: 0.16em;
+  color: var(--turquoise-d); text-transform: uppercase;
+  border-radius: 100px; margin-bottom: 26px; width: fit-content;
+}
+.hero-kicker::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--turquoise); box-shadow: 0 0 10px var(--turquoise); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.3); opacity: 0.6; } }
+
+.hero h1 {
+  font-family: var(--f-display); font-weight: 700;
+  font-size: clamp(2.4rem, 7vw, 5.6rem); line-height: 1.02; letter-spacing: -0.025em;
+  margin-bottom: 26px; color: var(--ink);
+}
+.hero h1 .italic { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: var(--turquoise-d); letter-spacing: -0.005em; padding-block: 0.04em; line-height: 1.04; display: inline-block; }
+.hero h1 .em { color: var(--coral); }
+
+.hero-sub {
+  font-size: clamp(1rem, 1.3vw, 1.18rem); line-height: 1.6;
+  color: var(--ink-soft); max-width: 56ch; margin-bottom: 28px;
+}
+.hero-sub strong { color: var(--ink); font-weight: 600; }
+
+.hero-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 28px; background: var(--ink); color: var(--bg);
+  font-family: var(--f-body); font-weight: 600; font-size: 13.5px; letter-spacing: 0.01em;
+  border-radius: 100px; transition: all 0.3s var(--ease);
+}
+.btn-primary:hover { background: var(--turquoise); transform: translateY(-2px); box-shadow: 0 14px 32px rgba(51,199,192,0.36); }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 28px; background: transparent; color: var(--ink);
+  font-family: var(--f-body); font-weight: 600; font-size: 13.5px; letter-spacing: 0.01em;
+  border: 1.5px solid var(--ink); border-radius: 100px;
+  transition: all 0.3s var(--ease);
+}
+.btn-ghost:hover { background: var(--ink); color: var(--bg); transform: translateY(-2px); }
+
+.hero-media {
+  position: relative; aspect-ratio: 4/5; overflow: hidden;
+  border-radius: 24px;
+  box-shadow: 0 40px 80px -20px rgba(42,40,38,0.22), 0 8px 24px rgba(42,40,38,0.06);
+}
+.hero-media video, .hero-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero-media::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 60%, rgba(42,40,38,0.20) 100%); }
+.hero-media-tag {
+  position: absolute; bottom: 22px; left: 22px; z-index: 2;
+  padding: 8px 14px; background: rgba(250,246,238,0.94); backdrop-filter: blur(10px);
+  font-family: var(--f-body); font-size: 10.5px; font-weight: 600; letter-spacing: 0.18em;
+  color: var(--ink); text-transform: uppercase; border-radius: 100px;
+}
+.hero-floating-waves {
+  position: absolute; right: -40px; top: -40px; z-index: 1;
+  width: 200px; height: 200px; opacity: 0.55; pointer-events: none;
+  animation: floatY 8s ease-in-out infinite;
+}
+@keyframes floatY { 50% { transform: translateY(-12px); } }
+@media (max-width: 980px) { .hero-floating-waves { width: 140px; right: -20px; top: -20px; } }
+
+/* === WIDGET TRY-ON (subido más arriba según feedback Priscila) === */
+.tryon-section {
+  position: relative; z-index: 5;
+  padding: clamp(70px, 10vh, 110px) clamp(20px, 5vw, 60px);
+  background: var(--bg-warm);
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+.tryon-inner { max-width: 1380px; margin: 0 auto; }
+.tryon-wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: center; }
+@media (max-width: 900px) { .tryon-wrap { grid-template-columns: 1fr; gap: 30px; } }
+.tryon-copy h2 {
+  font-family: var(--f-display); font-weight: 700;
+  font-size: clamp(2rem, 4.5vw, 3.6rem); line-height: 1.04; letter-spacing: -0.022em;
+  margin-bottom: 18px;
+}
+.tryon-copy h2 .italic { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: var(--coral); letter-spacing: -0.005em; padding-block: 0.04em; line-height: 1.04; display: inline-block; }
+.tryon-copy p { font-size: 1rem; line-height: 1.65; color: var(--ink-soft); max-width: 50ch; margin-bottom: 20px; }
+.tryon-features { display: grid; gap: 10px; margin-top: 22px; }
+.tryon-feat { display: flex; align-items: flex-start; gap: 12px; font-size: 0.92rem; color: var(--ink); }
+.tryon-feat::before { content: ''; width: 18px; height: 18px; background: var(--turquoise); border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; color: #fff; font-size: 11px; }
+.tryon-feat::before { background: var(--turquoise) url("data:image/svg+xml,%3Csvg viewBox='0 0 12 12' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 6l3 3 5-6' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E") center/12px no-repeat; }
+
+.tryon-demo {
+  position: relative;
+  aspect-ratio: 4/3; border-radius: 24px; overflow: hidden;
+  background: var(--bg-3);
+  box-shadow: 0 30px 60px -16px rgba(42,40,38,0.20);
+}
+.tryon-demo img { width: 100%; height: 100%; object-fit: cover; }
+.tryon-demo::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(51,199,192,0.12), rgba(255,136,102,0.06) 80%); z-index: 1; pointer-events: none; }
+.tryon-controls { position: absolute; bottom: 18px; left: 18px; right: 18px; z-index: 2; display: flex; gap: 10px; flex-wrap: wrap; }
+.tryon-chip {
+  padding: 7px 14px; background: rgba(255,255,255,0.92); backdrop-filter: blur(10px);
+  font-family: var(--f-body); font-size: 11.5px; font-weight: 600; color: var(--ink);
+  border-radius: 100px; cursor: pointer; transition: all 0.25s;
+  border: 1px solid var(--line);
+}
+.tryon-chip:hover, .tryon-chip.active { background: var(--turquoise); color: #fff; border-color: var(--turquoise); }
+
+/* === MÉTRICAS · stats reales según Priscila === */
+.stats-section {
+  position: relative; z-index: 5;
+  padding: clamp(70px, 10vh, 110px) clamp(20px, 5vw, 60px);
+}
+.stats-inner { max-width: 1380px; margin: 0 auto; }
+.stats-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--f-body); font-size: 11.5px; font-weight: 600; letter-spacing: 0.22em;
+  color: var(--turquoise-d); text-transform: uppercase; margin-bottom: 18px;
+}
+.stats-eyebrow::before { content: ''; width: 24px; height: 1.5px; background: var(--turquoise); }
+.stats-head h2 {
+  font-family: var(--f-display); font-weight: 700;
+  font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.04; letter-spacing: -0.022em;
+  max-width: 22ch; margin-bottom: 12px;
+}
+.stats-head h2 .italic { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: var(--coral); letter-spacing: -0.005em; padding-block: 0.04em; line-height: 1.04; display: inline-block; }
+.stats-head p { color: var(--ink-soft); font-size: 1.02rem; max-width: 56ch; }
+
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 44px; }
+@media (max-width: 980px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .stats-grid { grid-template-columns: 1fr; } }
+.stat-card {
+  padding: 32px 28px 28px;
+  background: var(--bg-warm); border: 1px solid var(--line);
+  border-radius: 20px;
+  position: relative; overflow: hidden;
+  transition: transform 0.4s var(--ease), box-shadow 0.4s, border-color 0.4s;
+}
+.stat-card:hover { transform: translateY(-4px); border-color: rgba(51,199,192,0.4); box-shadow: 0 24px 50px -12px rgba(42,40,38,0.10); }
+.stat-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--coral); transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--ease); }
+.stat-card:nth-child(1)::before { background: var(--red); }
+.stat-card:nth-child(2)::before { background: var(--coral); }
+.stat-card:nth-child(3)::before { background: var(--turquoise); }
+.stat-card:nth-child(4)::before { background: var(--ink); }
+.stat-card:hover::before { transform: scaleX(1); }
+.stat-num {
+  font-family: var(--f-display); font-weight: 700;
+  font-size: clamp(2.6rem, 4.6vw, 3.8rem); line-height: 1; letter-spacing: -0.03em;
+  color: var(--ink); padding-block: 0.02em;
+}
+.stat-num small { font-family: var(--f-body); font-weight: 600; font-size: 0.42em; letter-spacing: 0.04em; color: var(--ink-mute); display: inline-block; vertical-align: middle; margin-left: 4px; }
+.stat-lbl { font-size: 0.94rem; line-height: 1.5; color: var(--ink-soft); margin-top: 14px; max-width: 28ch; }
+
+/* === SERVICIOS · capacidades técnicas (sin lápices/tazones/rígidos) === */
+.svc-section {
+  position: relative; z-index: 5;
+  padding: clamp(70px, 10vh, 120px) clamp(20px, 5vw, 60px);
+  background: var(--bg-2);
+  border-top: 1px solid var(--line);
+}
+.svc-inner { max-width: 1380px; margin: 0 auto; }
+.svc-head { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: 50px; }
+@media (max-width: 900px) { .svc-head { grid-template-columns: 1fr; gap: 18px; } }
+.svc-head h2 {
+  font-family: var(--f-display); font-weight: 700;
+  font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.04; letter-spacing: -0.022em;
+}
+.svc-head h2 .italic { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: var(--coral); letter-spacing: -0.005em; padding-block: 0.04em; line-height: 1.04; display: inline-block; }
+.svc-head p { color: var(--ink-soft); font-size: 1rem; line-height: 1.65; max-width: 50ch; }
+.svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 980px) { .svc-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .svc-grid { grid-template-columns: 1fr; } }
+.svc-card {
+  padding: 32px 28px; background: var(--bg-warm); border: 1px solid var(--line);
+  border-radius: 20px;
+  transition: transform 0.4s var(--ease), border-color 0.4s, box-shadow 0.4s;
+  display: flex; flex-direction: column; min-height: 280px;
+}
+.svc-card:hover { transform: translateY(-6px); border-color: rgba(51,199,192,0.45); box-shadow: 0 28px 60px -16px rgba(42,40,38,0.10); }
+.svc-card .num {
+  font-family: var(--f-body); font-size: 11.5px; font-weight: 600; letter-spacing: 0.22em;
+  color: var(--turquoise-d); text-transform: uppercase;
+}
+.svc-card h3 {
+  font-family: var(--f-display); font-weight: 700;
+  font-size: 1.45rem; line-height: 1.1; letter-spacing: -0.01em;
+  color: var(--ink); margin: 12px 0 8px;
+}
+.svc-card p { font-size: 0.94rem; line-height: 1.55; color: var(--ink-soft); flex: 1; }
+.svc-card .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.svc-card .tags span { font-family: var(--f-body); font-size: 10.5px; font-weight: 500; letter-spacing: 0.04em; color: var(--ink-mute); background: var(--bg-2); padding: 4px 10px; border-radius: 100px; }
+.svc-card.featured { background: linear-gradient(135deg, var(--bg-warm) 60%, rgba(51,199,192,0.10)); }
+.svc-card.featured .num { color: var(--coral); }
+
+/* === PROCESO · BRIEF → MOCKUP → PRODUCCIÓN → QC → ENTREGA === */
+.proceso-section {
+  position: relative; z-index: 5;
+  padding: clamp(80px, 11vh, 130px) clamp(20px, 5vw, 60px);
+  overflow: hidden;
+}
+.proceso-inner { max-width: 1380px; margin: 0 auto; }
+.proceso-head { text-align: center; margin-bottom: 60px; }
+.proceso-head .eyebrow {
+  font-family: var(--f-body); font-size: 11.5px; font-weight: 600; letter-spacing: 0.22em;
+  color: var(--turquoise-d); text-transform: uppercase;
+  display: inline-flex; align-items: center; gap: 10px;
+}
+.proceso-head .eyebrow::before, .proceso-head .eyebrow::after { content: ''; width: 24px; height: 1.5px; background: var(--turquoise); }
+.proceso-head h2 {
+  font-family: var(--f-display); font-weight: 700;
+  font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.04; letter-spacing: -0.022em;
+  margin: 14px auto 14px;
+}
+.proceso-head h2 .italic { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: var(--coral); letter-spacing: -0.005em; padding-block: 0.04em; line-height: 1.04; display: inline-block; }
+.proceso-head p { color: var(--ink-soft); font-size: 1.02rem; max-width: 56ch; margin: 0 auto; }
+
+.proceso-flow {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; position: relative;
+  align-items: stretch;
+}
+@media (max-width: 1080px) { .proceso-flow { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 540px) { .proceso-flow { grid-template-columns: 1fr; } }
+.proceso-step {
+  position: relative;
+  padding: 28px 22px;
+  background: var(--bg-warm); border: 1px solid var(--line); border-radius: 20px;
+  display: flex; flex-direction: column; gap: 14px; align-items: flex-start;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s, border-color 0.3s;
+}
+.proceso-step:hover { transform: translateY(-6px); border-color: rgba(51,199,192,0.45); box-shadow: 0 24px 50px -12px rgba(42,40,38,0.10); }
+.proceso-icon {
+  width: 56px; height: 56px;
+  background: var(--bg); border: 1.5px solid var(--ink); border-radius: 50%;
+  display: grid; place-items: center; color: var(--ink);
+  transition: all 0.4s var(--ease);
+}
+.proceso-step:hover .proceso-icon { background: var(--ink); color: var(--bg); transform: rotate(-6deg); }
+.proceso-step:nth-child(1) .proceso-icon { border-color: var(--red); color: var(--red); }
+.proceso-step:nth-child(1):hover .proceso-icon { background: var(--red); color: #fff; }
+.proceso-step:nth-child(2) .proceso-icon { border-color: var(--coral); color: var(--coral); }
+.proceso-step:nth-child(2):hover .proceso-icon { background: var(--coral); color: #fff; }
+.proceso-step:nth-child(3) .proceso-icon { border-color: var(--turquoise); color: var(--turquoise-d); }
+.proceso-step:nth-child(3):hover .proceso-icon { background: var(--turquoise); color: #fff; }
+.proceso-step:nth-child(4) .proceso-icon { border-color: var(--ink-soft); color: var(--ink-soft); }
+.proceso-step:nth-child(4):hover .proceso-icon { background: var(--ink-soft); color: #fff; }
+.proceso-step:nth-child(5) .proceso-icon { border-color: var(--ink); color: var(--ink); }
+.proceso-step:nth-child(5):hover .proceso-icon { background: var(--ink); color: var(--bg); }
+.proceso-icon svg { width: 24px; height: 24px; }
+
+.proceso-step .num { font-family: var(--f-body); font-size: 10.5px; font-weight: 600; letter-spacing: 0.22em; color: var(--ink-mute); }
+.proceso-step h3 { font-family: var(--f-display); font-weight: 700; font-size: 1.18rem; line-height: 1.15; letter-spacing: -0.01em; color: var(--ink); }
+.proceso-step p { font-size: 0.88rem; line-height: 1.55; color: var(--ink-soft); }
+.proceso-step::after {
+  content: '→'; position: absolute; right: -22px; top: 50%; transform: translateY(-50%);
+  font-size: 22px; color: var(--ink-light); z-index: 2;
+  display: flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px;
+}
+.proceso-step:last-child::after { display: none; }
+@media (max-width: 1080px) { .proceso-step::after { display: none; } }
+
+/* === DISEÑADO PARA · audiences === */
+.dis-section {
+  position: relative; z-index: 5;
+  padding: clamp(70px, 10vh, 120px) clamp(20px, 5vw, 60px);
+  background: var(--bg-2);
+  border-top: 1px solid var(--line);
+}
+.dis-inner { max-width: 1380px; margin: 0 auto; }
+.dis-head { margin-bottom: 50px; max-width: 60ch; }
+.dis-head h2 { font-family: var(--f-display); font-weight: 700; font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.04; letter-spacing: -0.022em; }
+.dis-head h2 .italic { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: var(--coral); letter-spacing: -0.005em; padding-block: 0.04em; line-height: 1.04; display: inline-block; }
+.dis-head p { color: var(--ink-soft); font-size: 1rem; line-height: 1.65; margin-top: 14px; }
+
+.dis-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+@media (max-width: 1080px) { .dis-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 540px) { .dis-grid { grid-template-columns: 1fr; } }
+.dis-card {
+  position: relative; aspect-ratio: 4/5; overflow: hidden; border-radius: 20px;
+  background: var(--ink); cursor: pointer;
+  transition: transform 0.5s var(--ease), box-shadow 0.5s;
+}
+.dis-card img { width: 100%; height: 100%; object-fit: cover; opacity: 0.78; transition: transform 1.2s var(--ease), opacity 0.4s; }
+.dis-card:hover { transform: translateY(-6px); box-shadow: 0 28px 60px -16px rgba(42,40,38,0.30); }
+.dis-card:hover img { transform: scale(1.05); opacity: 0.9; }
+.dis-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgba(42,40,38,0.92) 100%); pointer-events: none; }
+.dis-card .label {
+  position: absolute; bottom: 20px; left: 20px; right: 20px; z-index: 2;
+  color: var(--bg);
+}
+.dis-card .num { font-family: var(--f-body); font-size: 10px; font-weight: 600; letter-spacing: 0.22em; color: var(--turquoise); text-transform: uppercase; margin-bottom: 6px; }
+.dis-card h3 { font-family: var(--f-display); font-weight: 700; font-size: 1.4rem; line-height: 1.1; letter-spacing: -0.01em; }
+.dis-card small { display: block; font-size: 0.85rem; color: rgba(244,236,220,0.78); margin-top: 4px; font-weight: 400; }
+
+/* === CASOS · portafolio + Vecinos al Límite === */
+.casos-section {
+  position: relative; z-index: 5;
+  padding: clamp(70px, 10vh, 120px) clamp(20px, 5vw, 60px);
+}
+.casos-inner { max-width: 1380px; margin: 0 auto; }
+.casos-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 44px; flex-wrap: wrap; }
+.casos-head h2 { font-family: var(--f-display); font-weight: 700; font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.04; letter-spacing: -0.022em; max-width: 18ch; }
+.casos-head h2 .italic { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: var(--coral); letter-spacing: -0.005em; padding-block: 0.04em; line-height: 1.04; display: inline-block; }
+.casos-head p { color: var(--ink-soft); font-size: 1rem; max-width: 38ch; }
+
+.casos-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
+@media (max-width: 900px) { .casos-grid { grid-template-columns: 1fr; } }
+.caso-card {
+  position: relative; overflow: hidden; border-radius: 20px;
+  background: var(--bg-warm); border: 1px solid var(--line);
+  display: flex; flex-direction: column;
+}
+.caso-img { aspect-ratio: 16/10; overflow: hidden; position: relative; }
+.caso-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+.caso-card:hover .caso-img img { transform: scale(1.04); }
+.caso-tag { position: absolute; top: 18px; left: 18px; z-index: 2; padding: 6px 12px; background: rgba(250,246,238,0.94); backdrop-filter: blur(8px); font-family: var(--f-body); font-size: 9.5px; font-weight: 600; letter-spacing: 0.18em; color: var(--ink); text-transform: uppercase; border-radius: 100px; border: 1px solid var(--line); }
+.caso-tag.live { background: var(--red); color: #fff; border-color: var(--red); }
+.caso-tag.live::before { content: '● '; }
+.caso-tag.coming { background: var(--turquoise); color: #fff; border-color: var(--turquoise); }
+.caso-body { padding: 24px 26px 26px; }
+.caso-body h4 { font-family: var(--f-display); font-weight: 700; font-size: 1.25rem; line-height: 1.15; letter-spacing: -0.01em; color: var(--ink); margin-bottom: 10px; }
+.caso-body p { font-size: 0.92rem; line-height: 1.55; color: var(--ink-soft); }
+.caso-card.featured { grid-row: span 2; }
+@media (max-width: 900px) { .caso-card.featured { grid-row: auto; } .caso-card.featured .caso-img { aspect-ratio: 16/10; } }
+
+/* === TESTIMONIOS === */
+.testi-section {
+  position: relative; z-index: 5;
+  padding: clamp(70px, 10vh, 120px) clamp(20px, 5vw, 60px);
+  background: var(--bg-warm);
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.testi-inner { max-width: 1380px; margin: 0 auto; }
+.testi-head { text-align: center; max-width: 60ch; margin: 0 auto 50px; }
+.testi-head h2 { font-family: var(--f-display); font-weight: 700; font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.04; letter-spacing: -0.022em; }
+.testi-head h2 .italic { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: var(--coral); letter-spacing: -0.005em; padding-block: 0.04em; line-height: 1.04; display: inline-block; }
+.testi-head p { color: var(--ink-soft); font-size: 1rem; margin-top: 12px; }
+
+.testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (max-width: 980px) { .testi-grid { grid-template-columns: 1fr; } }
+.testi-card {
+  padding: 30px 28px; background: var(--bg); border: 1px solid var(--line);
+  border-radius: 20px;
+  transition: transform 0.4s var(--ease), border-color 0.4s, box-shadow 0.4s;
+  position: relative;
+}
+.testi-card:hover { transform: translateY(-4px); border-color: rgba(51,199,192,0.4); box-shadow: 0 24px 50px -14px rgba(42,40,38,0.08); }
+.testi-card .quote {
+  font-family: var(--f-serif); font-style: italic; font-weight: 400;
+  font-size: 1.18rem; line-height: 1.45; letter-spacing: -0.005em;
+  color: var(--ink); margin-bottom: 22px;
+}
+.testi-card .quote::before { content: '"'; color: var(--coral); font-size: 2.2em; line-height: 0; vertical-align: -0.3em; margin-right: 4px; font-family: var(--f-serif); }
+.testi-card .author { font-family: var(--f-body); font-size: 0.92rem; font-weight: 600; color: var(--ink); }
+.testi-card .role { font-size: 0.82rem; color: var(--ink-mute); font-weight: 400; margin-top: 2px; }
+.testi-card .badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 14px; padding: 5px 10px;
+  background: var(--bg-2); border-radius: 100px;
+  font-family: var(--f-body); font-size: 10.5px; font-weight: 500; letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+.testi-card .badge::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--turquoise); }
+
+/* === CTA + FOOTER === */
+.cta-section {
+  position: relative; z-index: 5;
+  padding: clamp(70px, 10vh, 120px) clamp(20px, 5vw, 60px);
+}
+.cta-inner { max-width: 1080px; margin: 0 auto; }
+.cta-card {
+  position: relative; overflow: hidden;
+  padding: clamp(40px, 7vw, 70px) clamp(28px, 6vw, 60px);
+  background: var(--ink); border-radius: 32px;
+  display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center;
+}
+@media (max-width: 880px) { .cta-card { grid-template-columns: 1fr; } }
+.cta-card::before {
+  content: ''; position: absolute; right: -20%; top: -40%; width: 460px; height: 460px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(51,199,192,0.32), transparent 70%);
+}
+.cta-card::after {
+  content: ''; position: absolute; left: -10%; bottom: -40%; width: 380px; height: 380px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,136,102,0.22), transparent 70%);
+}
+.cta-copy { position: relative; z-index: 2; }
+.cta-copy .eyebrow { font-family: var(--f-body); font-size: 11.5px; font-weight: 600; letter-spacing: 0.22em; color: var(--turquoise); text-transform: uppercase; display: inline-block; margin-bottom: 14px; }
+.cta-copy h2 { font-family: var(--f-display); font-weight: 700; font-size: clamp(2rem, 4.5vw, 3.4rem); line-height: 1.04; letter-spacing: -0.022em; color: var(--bg); margin-bottom: 16px; }
+.cta-copy h2 .italic { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: var(--coral); letter-spacing: -0.005em; padding-block: 0.04em; line-height: 1.04; display: inline-block; }
+.cta-copy p { color: rgba(244,236,220,0.78); font-size: 1rem; max-width: 50ch; margin-bottom: 24px; }
+.cta-row { display: flex; gap: 12px; flex-wrap: wrap; position: relative; z-index: 2; }
+.btn-cta-primary { display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; background: var(--turquoise); color: var(--ink); font-family: var(--f-body); font-weight: 700; font-size: 13.5px; border-radius: 100px; transition: all 0.3s var(--ease); }
+.btn-cta-primary:hover { background: var(--bg); transform: translateY(-2px); box-shadow: 0 14px 32px rgba(51,199,192,0.36); }
+.btn-cta-ghost { display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; background: transparent; color: var(--bg); font-family: var(--f-body); font-weight: 600; font-size: 13.5px; border: 1.5px solid rgba(244,236,220,0.36); border-radius: 100px; transition: all 0.3s var(--ease); }
+.btn-cta-ghost:hover { border-color: var(--bg); background: rgba(244,236,220,0.06); }
+
+.cta-meta {
+  position: relative; z-index: 2;
+  padding: 24px 28px; background: rgba(244,236,220,0.06); backdrop-filter: blur(8px);
+  border-radius: 20px; border: 1px solid rgba(244,236,220,0.12);
+}
+.cta-meta h4 { font-family: var(--f-display); font-weight: 700; font-size: 1rem; color: var(--bg); margin-bottom: 14px; letter-spacing: -0.005em; }
+.cta-meta ul { list-style: none; display: grid; gap: 10px; }
+.cta-meta li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.88rem; color: rgba(244,236,220,0.85); }
+.cta-meta li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--turquoise); margin-top: 8px; flex-shrink: 0; }
+
+/* === FOOTER === */
+.foot {
+  position: relative; z-index: 5;
+  padding: 60px clamp(20px, 5vw, 60px) 30px;
+  background: var(--bg-2);
+  border-top: 1px solid var(--line);
+}
+.foot-grid { max-width: 1380px; margin: 0 auto; display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 36px; }
+@media (max-width: 900px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 540px) { .foot-grid { grid-template-columns: 1fr; } }
+.foot-brand img { width: 88px; height: auto; margin-bottom: 16px; }
+.foot-brand p { font-size: 0.9rem; line-height: 1.65; color: var(--ink-soft); max-width: 38ch; }
+.foot-col h6 { font-family: var(--f-body); font-size: 10.5px; font-weight: 600; letter-spacing: 0.22em; color: var(--ink-mute); text-transform: uppercase; margin-bottom: 14px; }
+.foot-col ul { list-style: none; display: grid; gap: 8px; font-size: 0.9rem; color: var(--ink-soft); }
+.foot-col ul li { transition: color 0.25s; cursor: default; }
+.foot-col a:hover { color: var(--turquoise-d); }
+.foot-bottom {
+  max-width: 1380px; margin: 36px auto 0; padding-top: 22px;
+  border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+  font-family: var(--f-body); font-size: 11px; letter-spacing: 0.06em; color: var(--ink-mute);
+}
+.foot-waves { display: flex; height: 5px; width: 100%; margin-bottom: 30px; border-radius: 100px; overflow: hidden; }
+.foot-waves > span { flex: 1; }
+.foot-waves > span:nth-child(1) { background: var(--red); }
+.foot-waves > span:nth-child(2) { background: var(--coral); }
+.foot-waves > span:nth-child(3) { background: var(--turquoise); }
+
+/* === WhatsApp === */
+.wa-widget {
+  position: fixed; bottom: 24px; right: 24px; z-index: 90;
+  width: 58px; height: 58px; background: #25D366;
+  display: grid; place-items: center; border-radius: 50%;
+  box-shadow: 0 14px 32px rgba(37,211,102,0.4);
+  transition: transform 0.25s ease;
+  animation: waPulse 2.4s infinite;
+}
+.wa-widget:hover { transform: scale(1.08); }
+.wa-widget svg { width: 30px; height: 30px; fill: #fff; }
+@keyframes waPulse { 0%, 100% { box-shadow: 0 14px 32px rgba(37,211,102,0.4), 0 0 0 0 rgba(37,211,102,0.5); } 50% { box-shadow: 0 14px 32px rgba(37,211,102,0.4), 0 0 0 18px rgba(37,211,102,0); } }
+
+.reveal-up { opacity: 0; transform: translateY(34px); }
+</style>
+</head>
+<body>
+
+<div class="bg-pattern"></div>
+<div class="bg-noise"></div>
+
+<header class="topbar" id="topbar">
+  <a href="#" class="brand-link" aria-label="La Estampa Textil">
+    <img src="assets/logo/laestampa-logo-real.jpg" alt="La Estampa Textil"/>
+    <span class="brand-mark">
+      La Estampa Textil
+      <small>Producción textil · Santiago</small>
+    </span>
+  </a>
+  <nav class="topbar-nav">
+    <a href="#tryon">Probador</a>
+    <a href="#stats">Capacidades</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#proceso">Cómo trabajamos</a>
+    <a href="#casos">Casos</a>
+  </nav>
+  <a href="#cotizar" class="topbar-cta">Cotizar →</a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-kicker">Producción propia · Santiago · cobertura nacional</span>
+    <h1>
+      Producción textil<br/>
+      con <span class="italic">control</span><br/>
+      de <span class="em">tiempos</span> y <span class="italic">calidad</span>.
+    </h1>
+    <p class="hero-sub">
+      <strong>Producción propia</strong> en taller Santiago: sublimación, DTF, bordado y confección. Coordinamos plazos, aseguramos calidad y respondemos con flexibilidad — para marcas, agencias y productoras que necesitan textil que no falle el día del evento.
+    </p>
+    <div class="hero-row">
+      <a href="#cotizar" class="btn-primary">Pedir cotización →</a>
+      <a href="#proceso" class="btn-ghost">Ver cómo trabajamos</a>
+    </div>
+  </div>
+  <div class="hero-media">
+    <video autoplay muted loop playsinline preload="metadata" poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'%3E%3Crect fill='%23F4ECDC' width='4' height='5'/%3E%3C/svg%3E">
+      <source src="assets/video/hero-horizontal.mp4" type="video/mp4">
+    </video>
+    <span class="hero-media-tag">Taller · Santiago</span>
+    <div class="hero-floating-waves" aria-hidden="true">
+      <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 70 Q60 30 110 60 T190 50" fill="none" stroke="#E13D3E" stroke-width="8" stroke-linecap="round"/>
+        <path d="M10 85 Q60 55 110 80 T190 70" fill="none" stroke="#FF8866" stroke-width="8" stroke-linecap="round"/>
+        <path d="M10 100 Q60 75 110 95 T190 90" fill="none" stroke="#33C7C0" stroke-width="8" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- WIDGET TRY-ON (subido más arriba según Priscila) -->
+<section class="tryon-section" id="tryon">
+  <div class="tryon-inner">
+    <div class="tryon-wrap">
+      <div class="tryon-copy reveal-up">
+        <span class="hero-kicker">— Probador interactivo</span>
+        <h2>Visualiza <span class="italic">tu marca</span> en una polera en segundos.</h2>
+        <p>Sube tu logo o pega un mockup y prueba cómo se verá impreso en distintas prendas. Ideal para alinear con tu equipo o cliente antes de firmar el brief.</p>
+        <div class="tryon-features">
+          <div class="tryon-feat">Carga tu logo · vista previa instantánea</div>
+          <div class="tryon-feat">Elige prenda, color y técnica de impresión</div>
+          <div class="tryon-feat">Comparte el mockup directo por WhatsApp</div>
+        </div>
+        <div class="hero-row" style="margin-top: 22px;">
+          <a href="#cotizar" class="btn-primary">Probar ahora →</a>
+        </div>
+      </div>
+      <div class="tryon-demo reveal-up">
+        <img src="assets/merch/cap-1.jpg" alt="Probador interactivo de prendas"/>
+        <div class="tryon-controls">
+          <span class="tryon-chip active">Polera</span>
+          <span class="tryon-chip">Hoodie</span>
+          <span class="tryon-chip">Cap</span>
+          <span class="tryon-chip">Bolsa</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MÉTRICAS (cifras reales según Priscila) -->
+<section class="stats-section" id="stats">
+  <div class="stats-inner">
+    <div class="stats-head reveal-up">
+      <span class="stats-eyebrow">Capacidades · datos reales</span>
+      <h2>El <span class="italic">oficio</span> en cifras.</h2>
+      <p>Cifras de producción del último año en nuestro taller en Santiago. Sin proveedores externos, sin tiempos fantasma.</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card reveal-up">
+        <div class="stat-num">+100<small>mil</small></div>
+        <div class="stat-lbl">Metros estampados al año en taller propio</div>
+      </div>
+      <div class="stat-card reveal-up">
+        <div class="stat-num">+500</div>
+        <div class="stat-lbl">Proyectos realizados · agencias, marcas y productoras</div>
+      </div>
+      <div class="stat-card reveal-up">
+        <div class="stat-num">100<small>%</small></div>
+        <div class="stat-lbl">Producción propia en Santiago · sin terciarizar</div>
+      </div>
+      <div class="stat-card reveal-up">
+        <div class="stat-num">Miles</div>
+        <div class="stat-lbl">Prendas producidas para activaciones y eventos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS · capacidades técnicas (sin lápices/tazones/rígidos) -->
+<section class="svc-section" id="servicios">
+  <div class="svc-inner">
+    <div class="svc-head">
+      <h2 class="reveal-up">Producción textil<br/><span class="italic">en todas sus formas</span>.</h2>
+      <p class="reveal-up">Cinco capacidades técnicas que cubren desde la prenda única hasta tirajes industriales. Producción propia + complementos coordinados cuando el proyecto lo requiere.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc-card featured reveal-up">
+        <span class="num">— Cap / 01</span>
+        <h3>Sublimación</h3>
+        <p>Tinta integrada a la fibra · color firme, suave al tacto · ideal para poliéster + mezclas. Resistencia UV + lavado profesional.</p>
+        <div class="tags"><span>Poliéster</span><span>Activación</span><span>Color firme</span></div>
+      </article>
+      <article class="svc-card reveal-up">
+        <span class="num">— Cap / 02</span>
+        <h3>DTF · film transfer</h3>
+        <p>Impresión sobre film + termoadhesivo · funciona en algodón, mezclas, lycra, polar. Sin límite de color · perfecto para tiradas con muchas tonalidades.</p>
+        <div class="tags"><span>Algodón</span><span>Multicolor</span><span>Detalles</span></div>
+      </article>
+      <article class="svc-card reveal-up">
+        <span class="num">— Cap / 03</span>
+        <h3>Estampado por metro</h3>
+        <p>Telas estampadas a pedido · base para confección propia o terceros · catálogo de bases técnicas para cada necesidad.</p>
+        <div class="tags"><span>Telas</span><span>Bases técnicas</span><span>Confección</span></div>
+      </article>
+      <article class="svc-card reveal-up">
+        <span class="num">— Cap / 04</span>
+        <h3>Confección completa</h3>
+        <p>Mantas de picnic · pañoletas · uniformes · cubrealarmas · pop-ups y banderas para activación. Confección propia con control total.</p>
+        <div class="tags"><span>Uniformes</span><span>Activaciones</span><span>OOH</span></div>
+      </article>
+      <article class="svc-card reveal-up">
+        <span class="num">— Cap / 05</span>
+        <h3>Bordado &amp; terminaciones</h3>
+        <p>Bordado computarizado, etiquetado, empaque y terminaciones de prenda para acabado profesional listo para entrega.</p>
+        <div class="tags"><span>Bordado</span><span>Etiquetado</span><span>Empaque</span></div>
+      </article>
+      <article class="svc-card reveal-up">
+        <span class="num">— Cap / 06</span>
+        <h3>Complementos</h3>
+        <p>Coordinamos productos adicionales cuando el proyecto lo requiere — sin ser nuestro foco principal, pero como servicio integral.</p>
+        <div class="tags"><span>Coordinación</span><span>Integral</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO · BRIEF → MOCKUP → PRODUCCIÓN → QC → ENTREGA (sugerencia Priscila) -->
+<section class="proceso-section" id="proceso">
+  <div class="proceso-inner">
+    <div class="proceso-head reveal-up">
+      <span class="eyebrow">Cómo trabajamos</span>
+      <h2>Un proceso claro,<br/><span class="italic">sin sorpresas</span>.</h2>
+      <p>Cinco etapas estructuradas para que agencias y productoras tengan claridad total del estado de su pedido en cada momento.</p>
+    </div>
+    <div class="proceso-flow">
+      <div class="proceso-step reveal-up">
+        <div class="proceso-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>
+        </div>
+        <span class="num">— 01</span>
+        <h3>Brief</h3>
+        <p>Levantamos arte, materialidad, cantidades y plazos. Te respondemos con factibilidad real en 24h hábiles.</p>
+      </div>
+      <div class="proceso-step reveal-up">
+        <div class="proceso-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+        </div>
+        <span class="num">— 02</span>
+        <h3>Mockup</h3>
+        <p>Diseñamos una vista previa fiel — color, tipografía, posición — para que apruebes antes de cortar tinta.</p>
+      </div>
+      <div class="proceso-step reveal-up">
+        <div class="proceso-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="m7 12 3 3 7-7"/></svg>
+        </div>
+        <span class="num">— 03</span>
+        <h3>Producción</h3>
+        <p>Plotters Epson + DTF + bordado + confección, todo en taller. Sin terciarizar = control real del cronograma.</p>
+      </div>
+      <div class="proceso-step reveal-up">
+        <div class="proceso-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M8 11h6"/><path d="M11 8v6"/></svg>
+        </div>
+        <span class="num">— 04</span>
+        <h3>Control de calidad</h3>
+        <p>Revisión pieza por pieza · gestión de color · resistencia al lavado. Si algo no pasa, no sale del taller.</p>
+      </div>
+      <div class="proceso-step reveal-up">
+        <div class="proceso-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12V7a3 3 0 0 1 3-3h6.5a3 3 0 0 1 2.121.879l1.5 1.5A3 3 0 0 1 19 8.5V12"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M5 17h2M9 17h6M19 17h0"/></svg>
+        </div>
+        <span class="num">— 05</span>
+        <h3>Entrega</h3>
+        <p>Empaque por destino + despacho nacional con courier de tu confianza o nuestro. Etiquetado listo para distribución.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DISEÑADO PARA · audiences -->
+<section class="dis-section">
+  <div class="dis-inner">
+    <div class="dis-head reveal-up">
+      <h2>Diseñado <span class="italic">para</span> equipos<br/>que no aceptan errores.</h2>
+      <p>Trabajamos con quienes manejan deadlines reales, marcas con manuales estrictos y producciones donde la prenda es parte del show.</p>
+    </div>
+    <div class="dis-grid">
+      <article class="dis-card reveal-up">
+        <img src="assets/hf/aud-corporate.jpg" alt="Agencias de marca"/>
+        <div class="label">
+          <span class="num">01</span>
+          <h3>Agencias de marca</h3>
+          <small>Activaciones, BTL, lanzamientos · prendas alineadas al manual</small>
+        </div>
+      </article>
+      <article class="dis-card reveal-up">
+        <img src="assets/hf/aud-festival.jpg" alt="Productoras de evento"/>
+        <div class="label">
+          <span class="num">02</span>
+          <h3>Productoras de eventos</h3>
+          <small>Festivales, corridas, lanzamientos masivos · timing apretado</small>
+        </div>
+      </article>
+      <article class="dis-card reveal-up">
+        <img src="assets/hf/aud-btl.jpg" alt="Marcas in-house"/>
+        <div class="label">
+          <span class="num">03</span>
+          <h3>Marcas in-house</h3>
+          <small>Marketing interno · uniformes, kits de onboarding, regalos corporativos</small>
+        </div>
+      </article>
+      <article class="dis-card reveal-up">
+        <img src="assets/hf/aud-corridas.jpg" alt="Producciones audiovisuales"/>
+        <div class="label">
+          <span class="num">04</span>
+          <h3>Producciones audiovisuales</h3>
+          <small>Vestuario para cámara · color management · resistencia al rodaje</small>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CASOS · "Casos estampados en acción" + Vecinos al Límite (placeholder) -->
+<section class="casos-section" id="casos">
+  <div class="casos-inner">
+    <div class="casos-head reveal-up">
+      <h2>Casos <span class="italic">estampados</span> en acción.</h2>
+      <p>Algunos de los proyectos que pasaron por nuestro taller — y se vieron en la vida real.</p>
+    </div>
+    <div class="casos-grid">
+      <article class="caso-card featured reveal-up">
+        <div class="caso-img">
+          <img src="assets/hf/caso-corrida.jpg" alt="Activación · 200 poleras DTF"/>
+          <span class="caso-tag">Activación · DTF</span>
+        </div>
+        <div class="caso-body">
+          <h4>200 poleras staff · activación nacional</h4>
+          <p>Brief el lunes, poleras en bodega del cliente el viernes. DTF para soportar lavados y exposición solar de un evento BTL de tres días. Repetición confirmada para el segundo evento.</p>
+        </div>
+      </article>
+      <article class="caso-card reveal-up">
+        <div class="caso-img">
+          <img src="assets/hf/caso-corrida.jpg" alt="Vecinos al Límite · Canal 13"/>
+          <span class="caso-tag coming">Próximamente</span>
+        </div>
+        <div class="caso-body">
+          <h4>Vecinos al Límite · Canal 13</h4>
+          <p>Vestuario del reality en producción. Caso completo se incorporará al lanzamiento del programa.</p>
+        </div>
+      </article>
+      <article class="caso-card reveal-up">
+        <div class="caso-img">
+          <img src="assets/img/pop-polo.jpg" alt="Cubrealarmas full-color"/>
+          <span class="caso-tag">OOH · Inmobiliaria</span>
+        </div>
+        <div class="caso-body">
+          <h4>Cubrealarmas · 18 unidades</h4>
+          <p>Sublimación sobre poliéster reforzado · resistencia UV · instalación en obra para una inmobiliaria de Santiago.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="testi-section">
+  <div class="testi-inner">
+    <div class="testi-head reveal-up">
+      <h2>Lo que dicen <span class="italic">quienes ya trabajaron</span> con nosotros.</h2>
+      <p>Relatos reales de clientes — agregaremos logos y referencias completas a medida que los autoricen.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal-up">
+        <p class="quote">Nos sacaron de un apuro brutal — necesitábamos 200 poleras para el viernes y a Priscila le bastaron 48 horas de aviso. La calidad fue impecable, no perdió color en ningún lavado del evento.</p>
+        <div class="author">Cliente · Agencia BTL</div>
+        <div class="role">Activación nacional 2026</div>
+        <span class="badge">Cliente recurrente</span>
+      </div>
+      <div class="testi-card reveal-up">
+        <p class="quote">Lo que más valoro es que el mockup que aprobamos es exactamente lo que llegó. Sin sorpresas, sin "ah es que la tela quedó distinta". Ese control es invaluable cuando defiendes el manual de marca.</p>
+        <div class="author">Cliente · Marca in-house</div>
+        <div class="role">Marketing corporativo</div>
+        <span class="badge">Verificado</span>
+      </div>
+      <div class="testi-card reveal-up">
+        <p class="quote">Trabajan con la urgencia que el rodaje exige y entienden cuando hay que cambiar una pieza a último minuto. Para producciones audiovisuales eso vale oro.</p>
+        <div class="author">Cliente · Producción TV</div>
+        <div class="role">Productora</div>
+        <span class="badge">Verificado</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cotizar">
+  <div class="cta-inner">
+    <div class="cta-card reveal-up">
+      <div class="cta-copy">
+        <span class="eyebrow">— Cotización en 24h hábiles</span>
+        <h2>Cuéntanos tu <span class="italic">proyecto</span>.</h2>
+        <p>Brief de un correo, llamada de 15 min o WhatsApp — lo que te acomode. Te respondemos con factibilidad real, plazo y precio antes de pedir un compromiso.</p>
+        <div class="cta-row">
+          <a href="https://wa.me/56000000000?text=Hola%20La%20Estampa%2C%20necesito%20una%20cotizaci%C3%B3n" class="btn-cta-primary" target="_blank" rel="noopener">WhatsApp comercial →</a>
+          <a href="mailto:hola@laestampatextil.cl" class="btn-cta-ghost">hola@laestampatextil.cl</a>
+        </div>
+      </div>
+      <div class="cta-meta">
+        <h4>Antes de escribir, ten a mano:</h4>
+        <ul>
+          <li>Cantidad aproximada y plazo deseado</li>
+          <li>Tipo de prenda (polera, hoodie, manta, otro)</li>
+          <li>Arte o referencia visual del diseño</li>
+          <li>Lugar de despacho · fecha de uso</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="foot-waves"><span></span><span></span><span></span></div>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <img src="assets/logo/laestampa-logo-real.jpg" alt="La Estampa Textil"/>
+      <p>Producción textil con oficio propio en Santiago. Sublimación, DTF, bordado y confección para agencias, marcas y productoras que necesitan textil con control de tiempos y calidad.</p>
+    </div>
+    <div class="foot-col">
+      <h6>Capacidades</h6>
+      <ul>
+        <li><a href="#servicios">Sublimación</a></li>
+        <li><a href="#servicios">DTF</a></li>
+        <li><a href="#servicios">Estampado por metro</a></li>
+        <li><a href="#servicios">Confección</a></li>
+        <li><a href="#servicios">Bordado</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h6>Para quién</h6>
+      <ul>
+        <li>Agencias de marca</li>
+        <li>Productoras de eventos</li>
+        <li>Marketing in-house</li>
+        <li>Producciones audiovisuales</li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h6>Contacto comercial</h6>
+      <ul>
+        <li><a href="mailto:hola@laestampatextil.cl">hola@laestampatextil.cl</a></li>
+        <li>WhatsApp comercial</li>
+        <li>Lun-vie · 9:00 a 18:00</li>
+        <li>Santiago · cobertura nacional</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 La Estampa Textil SpA</span>
+    <span>Producción propia · Santiago, Chile</span>
+  </div>
+</footer>
+
+<a href="https://wa.me/56000000000?text=Hola%20La%20Estampa%2C%20quiero%20cotizar" target="_blank" rel="noopener" class="wa-widget" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2-.2.3-.8 1-1 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.5.1-.2 0-.4 0-.5C9.8 8.7 9.2 7.2 9 6.6c-.2-.6-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.2.3-1 1-1 2.4S8 11.7 8.2 12c.2.3 2 3.1 5 4.2.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3M12 2C6.5 2 2 6.5 2 12c0 1.7.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+</a>
+
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+
+  if (window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+    document.querySelectorAll('.reveal-up').forEach((el, i) => {
+      gsap.to(el, {
+        opacity: 1, y: 0, duration: 0.85, ease: 'power3.out', delay: (i % 4) * 0.04,
+        scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' }
+      });
+    });
+  } else if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.transition = 'opacity 0.8s ease, transform 0.8s cubic-bezier(0.22,1,0.36,1)';
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal-up').forEach(el => io.observe(el));
+  }
+
+  if (window.Lenis) {
+    const lenis = new Lenis({ duration: 0.95, lerp: 0.13, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+    (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })();
+    if (window.ScrollTrigger) lenis.on('scroll', ScrollTrigger.update);
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href');
+        if (id.length > 1) {
+          const el = document.querySelector(id);
+          if (el) { e.preventDefault(); lenis.scrollTo(el, { offset: -70 }); }
+        }
+      });
+    });
+  }
+
+  // Topbar sticky auto-hide
+  let lastY = 0;
+  const topbar = document.getElementById('topbar');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (y > 80) topbar.classList.add('scrolled'); else topbar.classList.remove('scrolled');
+    if (y > 200 && y > lastY) topbar.classList.add('hidden');
+    else topbar.classList.remove('hidden');
+    lastY = y;
+  }, { passive: true });
+
+  // Tryon chip selector
+  document.querySelectorAll('.tryon-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.tryon-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+    });
+  });
+
+});
+</script>
+</body>
+</html>

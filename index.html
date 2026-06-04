@@ -12,8 +12,8 @@
 <meta property="og:title" content="La Estampa Textil — Producción textil con control de tiempos y calidad"/>
 <meta property="og:description" content="Producción propia en Santiago · agencias, productoras y marcas · sublimación + DTF + bordado"/>
 <meta property="og:locale" content="es_CL"/>
-<meta property="og:image" content="assets/logo/laestampa-logo-real.jpg"/>
-<link rel="icon" href="assets/logo/laestampa-logo-real.jpg" type="image/jpeg"/>
+<meta property="og:image" content="assets/logo/laestampa-logo-transparent.png"/>
+<link rel="icon" href="assets/logo/laestampa-logo-transparent.png" type="image/jpeg"/>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -106,7 +106,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .topbar.scrolled { box-shadow: 0 4px 24px rgba(42,40,38,0.04); }
 
 .brand-link { display: flex; align-items: center; gap: 14px; }
-.brand-link img { width: 64px; height: 64px; object-fit: contain; }
+.brand-link img { width: 68px; height: auto; object-fit: contain; }
 .brand-mark {
   font-family: var(--f-display); font-weight: 700;
   font-size: 19px; line-height: 1; color: var(--ink); letter-spacing: -0.01em;
@@ -116,7 +116,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   font-family: var(--f-body); font-weight: 500; font-size: 9.5px; letter-spacing: 0.18em;
   color: var(--ink-mute); text-transform: uppercase;
 }
-@media (max-width:760px) { .brand-link img { width: 52px; height: 52px; } .brand-mark { font-size: 16px; } .brand-mark small { font-size: 8.5px; } }
+@media (max-width:760px) { .brand-link img { width: 54px; height: auto; } .brand-mark { font-size: 16px; } .brand-mark small { font-size: 8.5px; } }
 
 .topbar-nav { display: flex; gap: 28px; font-family: var(--f-body); font-size: 13.5px; font-weight: 500; }
 .topbar-nav a { color: var(--ink-soft); transition: color 0.25s; position: relative; }
@@ -208,7 +208,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 @keyframes floatY { 50% { transform: translateY(-12px); } }
 @media (max-width: 980px) { .hero-floating-waves { width: 140px; right: -20px; top: -20px; } }
 
-/* === WIDGET TRY-ON (subido más arriba según feedback Priscila) === */
+/* === WIDGET TRY-ON · interactivo (subido más arriba según feedback Priscila) === */
 .tryon-section {
   position: relative; z-index: 5;
   padding: clamp(70px, 10vh, 110px) clamp(20px, 5vw, 60px);
@@ -216,9 +216,14 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
   overflow: hidden;
 }
-.tryon-inner { max-width: 1380px; margin: 0 auto; }
-.tryon-wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: center; }
-@media (max-width: 900px) { .tryon-wrap { grid-template-columns: 1fr; gap: 30px; } }
+.tryon-section::before {
+  content: ''; position: absolute; right: -10%; top: -10%; width: 480px; height: 480px;
+  background: radial-gradient(circle, rgba(51,199,192,0.10), transparent 70%);
+  border-radius: 50%; pointer-events: none;
+}
+.tryon-inner { max-width: 1380px; margin: 0 auto; position: relative; z-index: 2; }
+.tryon-wrap { display: grid; grid-template-columns: 1fr 1.15fr; gap: 44px; align-items: center; }
+@media (max-width: 980px) { .tryon-wrap { grid-template-columns: 1fr; gap: 30px; } }
 .tryon-copy h2 {
   font-family: var(--f-display); font-weight: 700;
   font-size: clamp(2rem, 4.5vw, 3.6rem); line-height: 1.04; letter-spacing: -0.022em;
@@ -226,27 +231,177 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 }
 .tryon-copy h2 .italic { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: var(--coral); letter-spacing: -0.005em; padding-block: 0.04em; line-height: 1.04; display: inline-block; }
 .tryon-copy p { font-size: 1rem; line-height: 1.65; color: var(--ink-soft); max-width: 50ch; margin-bottom: 20px; }
-.tryon-features { display: grid; gap: 10px; margin-top: 22px; }
-.tryon-feat { display: flex; align-items: flex-start; gap: 12px; font-size: 0.92rem; color: var(--ink); }
-.tryon-feat::before { content: ''; width: 18px; height: 18px; background: var(--turquoise); border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; color: #fff; font-size: 11px; }
-.tryon-feat::before { background: var(--turquoise) url("data:image/svg+xml,%3Csvg viewBox='0 0 12 12' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 6l3 3 5-6' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E") center/12px no-repeat; }
 
-.tryon-demo {
+.tryon-steps { display: grid; gap: 12px; margin-top: 24px; }
+.tryon-step {
+  display: flex; gap: 14px; align-items: flex-start;
+  padding: 14px 18px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px;
+  transition: all 0.3s var(--ease);
+  font-size: 0.92rem; color: var(--ink-soft);
+}
+.tryon-step:hover { border-color: rgba(51,199,192,0.4); transform: translateY(-1px); }
+.tryon-step strong { color: var(--ink); display: block; margin-bottom: 2px; font-weight: 600; font-size: 0.94rem; }
+.tryon-step .step-num {
+  width: 28px; height: 28px; flex-shrink: 0; border-radius: 50%;
+  background: var(--turquoise); color: #fff; display: grid; place-items: center;
+  font-family: var(--f-body); font-weight: 700; font-size: 12px;
+}
+.tryon-step:nth-child(2) .step-num { background: var(--coral); }
+.tryon-step:nth-child(3) .step-num { background: var(--red); }
+
+/* === Try-on canvas card === */
+.tryon-card {
   position: relative;
-  aspect-ratio: 4/3; border-radius: 24px; overflow: hidden;
-  background: var(--bg-3);
-  box-shadow: 0 30px 60px -16px rgba(42,40,38,0.20);
+  background: var(--bg); border: 1px solid var(--line); border-radius: 24px;
+  padding: 18px; box-shadow: 0 30px 70px -22px rgba(42,40,38,0.18);
+  display: flex; flex-direction: column; gap: 16px;
 }
-.tryon-demo img { width: 100%; height: 100%; object-fit: cover; }
-.tryon-demo::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(51,199,192,0.12), rgba(255,136,102,0.06) 80%); z-index: 1; pointer-events: none; }
-.tryon-controls { position: absolute; bottom: 18px; left: 18px; right: 18px; z-index: 2; display: flex; gap: 10px; flex-wrap: wrap; }
-.tryon-chip {
-  padding: 7px 14px; background: rgba(255,255,255,0.92); backdrop-filter: blur(10px);
-  font-family: var(--f-body); font-size: 11.5px; font-weight: 600; color: var(--ink);
-  border-radius: 100px; cursor: pointer; transition: all 0.25s;
-  border: 1px solid var(--line);
+.tryon-stage {
+  position: relative; aspect-ratio: 1/1; overflow: hidden; border-radius: 16px;
+  background: var(--bg-2);
+  isolation: isolate;
 }
-.tryon-chip:hover, .tryon-chip.active { background: var(--turquoise); color: #fff; border-color: var(--turquoise); }
+.tryon-stage::before {
+  content: ''; position: absolute; inset: 0; background-image:
+    linear-gradient(rgba(42,40,38,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(42,40,38,0.04) 1px, transparent 1px);
+  background-size: 20px 20px; opacity: 0.6; z-index: 0;
+}
+.tryon-garment {
+  position: absolute; inset: 0; display: grid; place-items: center; z-index: 1;
+  transition: opacity 0.45s var(--ease);
+}
+.tryon-garment svg { width: 80%; height: 80%; transition: filter 0.4s; filter: drop-shadow(0 12px 28px rgba(42,40,38,0.18)); }
+.tryon-logo-layer {
+  position: absolute; top: 50%; left: 50%; z-index: 2;
+  width: 32%; max-height: 28%;
+  transform: translate(-50%, -25%);
+  display: grid; place-items: center;
+  transition: transform 0.45s var(--ease), width 0.4s var(--ease);
+  cursor: grab;
+  user-select: none;
+}
+.tryon-logo-layer:active { cursor: grabbing; }
+.tryon-logo-layer img {
+  width: 100%; height: 100%; object-fit: contain; pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.18));
+}
+.tryon-empty {
+  position: absolute; inset: 0; display: grid; place-items: center; z-index: 3;
+  pointer-events: none;
+  text-align: center; padding: 0 30px;
+  transition: opacity 0.3s;
+}
+.tryon-empty.hidden { opacity: 0; }
+.tryon-empty-icon { width: 44px; height: 44px; margin: 0 auto 12px; color: var(--ink-mute); }
+.tryon-empty p { font-size: 0.88rem; color: var(--ink-mute); line-height: 1.45; }
+
+.tryon-stage-tag {
+  position: absolute; top: 14px; left: 14px; z-index: 4;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 11px; background: rgba(250,246,238,0.94); backdrop-filter: blur(8px);
+  font-family: var(--f-body); font-size: 10px; font-weight: 600; letter-spacing: 0.16em;
+  color: var(--ink-soft); text-transform: uppercase;
+  border-radius: 100px; border: 1px solid var(--line);
+}
+.tryon-stage-tag::before {
+  content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--turquoise);
+  box-shadow: 0 0 8px var(--turquoise);
+}
+
+/* Controls section */
+.tryon-controls {
+  display: flex; flex-direction: column; gap: 14px;
+}
+.tryon-section-label {
+  font-family: var(--f-body); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--ink-mute); margin-bottom: 8px;
+  display: flex; align-items: center; gap: 8px;
+}
+.tryon-section-label::before { content: ''; width: 14px; height: 1.5px; background: var(--turquoise); }
+
+.tryon-garment-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.tryon-garm-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 12px 6px; background: var(--bg-2); border: 1.5px solid transparent;
+  border-radius: 12px; cursor: pointer; transition: all 0.25s var(--ease);
+  position: relative;
+}
+.tryon-garm-btn:hover { background: var(--bg-warm); transform: translateY(-1px); }
+.tryon-garm-btn.active { background: var(--bg); border-color: var(--turquoise); box-shadow: 0 4px 14px rgba(51,199,192,0.18); }
+.tryon-garm-btn svg { width: 28px; height: 28px; color: var(--ink); }
+.tryon-garm-btn span { font-family: var(--f-body); font-size: 10.5px; font-weight: 600; color: var(--ink-soft); }
+.tryon-garm-btn.active span { color: var(--ink); }
+
+.tryon-colors-grid { display: flex; gap: 8px; flex-wrap: wrap; }
+.tryon-color-btn {
+  width: 28px; height: 28px; border-radius: 50%; cursor: pointer;
+  border: 2.5px solid transparent;
+  position: relative;
+  transition: transform 0.25s var(--ease), border-color 0.3s;
+  flex-shrink: 0;
+}
+.tryon-color-btn:hover { transform: scale(1.12); }
+.tryon-color-btn.active { border-color: var(--ink); transform: scale(1.08); }
+.tryon-color-btn::after {
+  content: ''; position: absolute; inset: -4px; border: 1px solid transparent;
+  border-radius: 50%;
+}
+.tryon-color-btn.active::after { border-color: var(--turquoise); }
+.tryon-color-btn[data-light="1"] { box-shadow: inset 0 0 0 1px var(--line); }
+
+/* Upload + size sliders */
+.tryon-upload {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px; background: var(--bg-2); border: 1.5px dashed var(--line-strong);
+  border-radius: 12px; cursor: pointer; transition: all 0.25s var(--ease);
+}
+.tryon-upload:hover { border-color: var(--turquoise); background: rgba(51,199,192,0.05); }
+.tryon-upload.has-file { border-color: var(--turquoise); background: rgba(51,199,192,0.06); border-style: solid; }
+.tryon-upload svg { width: 22px; height: 22px; color: var(--turquoise-d); flex-shrink: 0; }
+.tryon-upload .upload-text { font-family: var(--f-body); font-size: 12.5px; font-weight: 600; color: var(--ink); line-height: 1.3; flex: 1; }
+.tryon-upload .upload-text small { display: block; font-size: 10.5px; font-weight: 400; color: var(--ink-mute); margin-top: 2px; }
+.tryon-upload input[type="file"] { display: none; }
+.tryon-upload .upload-clear {
+  width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: var(--bg);
+  display: none; place-items: center; flex-shrink: 0; font-size: 14px; font-weight: 700;
+  cursor: pointer;
+}
+.tryon-upload.has-file .upload-clear { display: grid; }
+
+.tryon-size-row { display: flex; align-items: center; gap: 12px; }
+.tryon-size-row label { font-family: var(--f-body); font-size: 10.5px; font-weight: 600; letter-spacing: 0.18em; color: var(--ink-mute); text-transform: uppercase; min-width: 60px; }
+.tryon-size-row input[type="range"] {
+  flex: 1; -webkit-appearance: none; appearance: none; height: 4px;
+  background: var(--bg-3); border-radius: 100px; outline: none; cursor: pointer;
+}
+.tryon-size-row input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 16px; height: 16px; background: var(--turquoise); border: 2px solid var(--bg);
+  border-radius: 50%; cursor: pointer; box-shadow: 0 2px 6px rgba(51,199,192,0.4);
+  transition: transform 0.2s;
+}
+.tryon-size-row input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+.tryon-size-row input[type="range"]::-moz-range-thumb {
+  width: 16px; height: 16px; background: var(--turquoise); border: 2px solid var(--bg);
+  border-radius: 50%; cursor: pointer; box-shadow: 0 2px 6px rgba(51,199,192,0.4);
+}
+
+/* Action bar */
+.tryon-actions { display: flex; gap: 8px; margin-top: 4px; }
+.tryon-actions button {
+  flex: 1; padding: 12px 16px; border-radius: 100px;
+  font-family: var(--f-body); font-size: 12.5px; font-weight: 600; letter-spacing: 0.01em;
+  border: 1.5px solid var(--ink); background: var(--ink); color: var(--bg);
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  cursor: pointer; transition: all 0.3s var(--ease);
+}
+.tryon-actions button.ghost { background: transparent; color: var(--ink); }
+.tryon-actions button:hover { transform: translateY(-2px); }
+.tryon-actions button:not(.ghost):hover { background: var(--turquoise); border-color: var(--turquoise); box-shadow: 0 10px 24px rgba(51,199,192,0.36); }
+.tryon-actions button.ghost:hover { background: var(--ink); color: var(--bg); }
+.tryon-actions svg { width: 14px; height: 14px; }
 
 /* === MÉTRICAS · stats reales según Priscila === */
 .stats-section {
@@ -556,7 +711,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .foot-grid { max-width: 1380px; margin: 0 auto; display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 36px; }
 @media (max-width: 900px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 540px) { .foot-grid { grid-template-columns: 1fr; } }
-.foot-brand img { width: 88px; height: auto; margin-bottom: 16px; }
+.foot-brand img { width: 110px; height: auto; margin-bottom: 16px; }
 .foot-brand p { font-size: 0.9rem; line-height: 1.65; color: var(--ink-soft); max-width: 38ch; }
 .foot-col h6 { font-family: var(--f-body); font-size: 10.5px; font-weight: 600; letter-spacing: 0.22em; color: var(--ink-mute); text-transform: uppercase; margin-bottom: 14px; }
 .foot-col ul { list-style: none; display: grid; gap: 8px; font-size: 0.9rem; color: var(--ink-soft); }
@@ -597,7 +752,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 
 <header class="topbar" id="topbar">
   <a href="#" class="brand-link" aria-label="La Estampa Textil">
-    <img src="assets/logo/laestampa-logo-real.jpg" alt="La Estampa Textil"/>
+    <img src="assets/logo/laestampa-logo-transparent.png" alt="La Estampa Textil"/>
     <span class="brand-mark">
       La Estampa Textil
       <small>Producción textil · Santiago</small>
@@ -645,35 +800,143 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   </div>
 </section>
 
-<!-- WIDGET TRY-ON (subido más arriba según Priscila) -->
+<!-- WIDGET TRY-ON · interactivo real (subido más arriba según Priscila) -->
 <section class="tryon-section" id="tryon">
   <div class="tryon-inner">
     <div class="tryon-wrap">
       <div class="tryon-copy reveal-up">
         <span class="hero-kicker">— Probador interactivo</span>
-        <h2>Visualiza <span class="italic">tu marca</span> en una polera en segundos.</h2>
-        <p>Sube tu logo o pega un mockup y prueba cómo se verá impreso en distintas prendas. Ideal para alinear con tu equipo o cliente antes de firmar el brief.</p>
-        <div class="tryon-features">
-          <div class="tryon-feat">Carga tu logo · vista previa instantánea</div>
-          <div class="tryon-feat">Elige prenda, color y técnica de impresión</div>
-          <div class="tryon-feat">Comparte el mockup directo por WhatsApp</div>
-        </div>
-        <div class="hero-row" style="margin-top: 22px;">
-          <a href="#cotizar" class="btn-primary">Probar ahora →</a>
+        <h2>Visualiza <span class="italic">tu marca</span> en una prenda en segundos.</h2>
+        <p>Sube tu logo, elige la prenda, el color y la posición. Comparte el mockup directo a tu equipo o cliente antes de firmar el brief — sin esperas, sin fricción.</p>
+        <div class="tryon-steps">
+          <div class="tryon-step">
+            <span class="step-num">1</span>
+            <div><strong>Sube tu logo</strong>PNG con fondo transparente para mejor resultado.</div>
+          </div>
+          <div class="tryon-step">
+            <span class="step-num">2</span>
+            <div><strong>Elige prenda y color</strong>Polera, hoodie, cap o bolsa · 8 colores corporativos.</div>
+          </div>
+          <div class="tryon-step">
+            <span class="step-num">3</span>
+            <div><strong>Compártelo</strong>Descarga PNG o envía directo por WhatsApp.</div>
+          </div>
         </div>
       </div>
-      <div class="tryon-demo reveal-up">
-        <img src="assets/merch/cap-1.jpg" alt="Probador interactivo de prendas"/>
+
+      <div class="tryon-card reveal-up">
+        <div class="tryon-stage" id="tryonStage">
+          <span class="tryon-stage-tag">Preview · La Estampa</span>
+          <div class="tryon-garment" id="tryonGarment" style="color:#FFFFFF;">
+            <svg viewBox="0 0 240 280" xmlns="http://www.w3.org/2000/svg"><use href="#g-tshirt"/></svg>
+          </div>
+          <div class="tryon-logo-layer" id="tryonLogoLayer" style="display:none;">
+            <img id="tryonLogoImg" alt="Tu logo"/>
+          </div>
+          <div class="tryon-empty" id="tryonEmpty">
+            <svg class="tryon-empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <p>Sube tu logo abajo<br/>para ver la previsualización</p>
+          </div>
+        </div>
+
         <div class="tryon-controls">
-          <span class="tryon-chip active">Polera</span>
-          <span class="tryon-chip">Hoodie</span>
-          <span class="tryon-chip">Cap</span>
-          <span class="tryon-chip">Bolsa</span>
+          <label class="tryon-upload" id="tryonUpload">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <span class="upload-text" id="uploadText">Subir logo (PNG, SVG, JPG)<small>Hasta 5MB · arrastra o haz click</small></span>
+            <span class="upload-clear" id="uploadClear" role="button" aria-label="Quitar logo">×</span>
+            <input type="file" id="tryonFile" accept="image/png,image/svg+xml,image/jpeg,image/webp"/>
+          </label>
+
+          <div>
+            <div class="tryon-section-label">Prenda</div>
+            <div class="tryon-garment-grid" id="garmentGrid">
+              <button class="tryon-garm-btn active" data-garment="tshirt" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M16 3.5 L20.5 6 L19 11 L17 10 V21 H7 V10 L5 11 L3.5 6 L8 3.5 C8 5 9.5 6 12 6 S16 5 16 3.5 Z"/></svg>
+                <span>Polera</span>
+              </button>
+              <button class="tryon-garm-btn" data-garment="hoodie" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 3 Q12 0.5 16 3 L20.5 6 L19 11 L17 10 V21 H7 V10 L5 11 L3.5 6 L8 3 Z"/><path d="M9.5 4.5 Q12 6.5 14.5 4.5"/></svg>
+                <span>Hoodie</span>
+              </button>
+              <button class="tryon-garm-btn" data-garment="cap" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 14 Q4 7 12 7 Q20 7 20 14 Z"/><path d="M3 14 H21 V16 H3 Z"/><path d="M12 7 V11"/></svg>
+                <span>Cap</span>
+              </button>
+              <button class="tryon-garm-btn" data-garment="bag" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 8 H19 V21 H5 Z"/><path d="M9 8 V5 Q9 3 12 3 Q15 3 15 5 V8"/></svg>
+                <span>Bolsa</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="tryon-section-label">Color</div>
+            <div class="tryon-colors-grid" id="colorGrid">
+              <button class="tryon-color-btn active" data-color="#FFFFFF" data-light="1" type="button" title="Blanco crudo" style="background:#FFFFFF;"></button>
+              <button class="tryon-color-btn" data-color="#2A2826" type="button" title="Tinta charcoal" style="background:#2A2826;"></button>
+              <button class="tryon-color-btn" data-color="#E13D3E" type="button" title="Rojo brand" style="background:#E13D3E;"></button>
+              <button class="tryon-color-btn" data-color="#FF8866" type="button" title="Coral brand" style="background:#FF8866;"></button>
+              <button class="tryon-color-btn" data-color="#33C7C0" type="button" title="Turquesa brand" style="background:#33C7C0;"></button>
+              <button class="tryon-color-btn" data-color="#F2C12B" type="button" title="Hilo dorado" style="background:#F2C12B;"></button>
+              <button class="tryon-color-btn" data-color="#5C6E94" type="button" title="Navy" style="background:#5C6E94;"></button>
+              <button class="tryon-color-btn" data-color="#A8B89A" type="button" title="Verde militar" style="background:#A8B89A;" data-light="1"></button>
+            </div>
+          </div>
+
+          <div class="tryon-size-row">
+            <label for="tryonSize">Tamaño</label>
+            <input type="range" id="tryonSize" min="16" max="55" value="32" step="1"/>
+          </div>
+
+          <div class="tryon-actions">
+            <button id="tryonDownload" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Descargar PNG
+            </button>
+            <button class="ghost" id="tryonShare" type="button">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2-.2.3-.8 1-1 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.2.3-1 1-1 2.4S8 11.7 8.2 12c.2.3 2 3.1 5 4.2.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+              WhatsApp
+            </button>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </section>
+
+<!-- Garment SVG sprites · usados por el widget -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="g-tshirt" viewBox="0 0 240 280">
+      <path d="M70 24 L120 50 L170 24 L218 50 L208 100 L180 92 L180 268 L60 268 L60 92 L32 100 L22 50 Z" fill="currentColor" stroke="rgba(0,0,0,0.15)" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M120 50 Q130 60 140 50" fill="none" stroke="rgba(0,0,0,0.15)" stroke-width="2"/>
+    </symbol>
+    <symbol id="g-hoodie" viewBox="0 0 240 280">
+      <path d="M68 28 Q120 5 172 28 L218 56 L208 110 L180 100 L180 268 L60 268 L60 100 L32 110 L22 56 Z" fill="currentColor" stroke="rgba(0,0,0,0.18)" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M88 32 Q120 56 152 32 Q140 70 120 70 Q100 70 88 32 Z" fill="rgba(0,0,0,0.18)" stroke="rgba(0,0,0,0.18)" stroke-width="1.5"/>
+      <path d="M120 70 V120 M118 230 H122" stroke="rgba(0,0,0,0.18)" stroke-width="2" fill="none"/>
+      <rect x="60" y="180" width="120" height="50" fill="rgba(0,0,0,0.08)"/>
+    </symbol>
+    <symbol id="g-cap" viewBox="0 0 240 200">
+      <path d="M24 130 Q24 50 120 50 Q216 50 216 130 L216 145 L24 145 Z" fill="currentColor" stroke="rgba(0,0,0,0.18)" stroke-width="2" stroke-linejoin="round"/>
+      <ellipse cx="120" cy="155" rx="120" ry="18" fill="currentColor" stroke="rgba(0,0,0,0.18)" stroke-width="2"/>
+      <path d="M120 50 L120 130" stroke="rgba(0,0,0,0.20)" stroke-width="1.5" fill="none"/>
+      <circle cx="120" cy="58" r="5" fill="rgba(0,0,0,0.30)"/>
+    </symbol>
+    <symbol id="g-bag" viewBox="0 0 240 280">
+      <path d="M50 78 L190 78 L196 268 L44 268 Z" fill="currentColor" stroke="rgba(0,0,0,0.18)" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M80 78 Q80 26 120 26 Q160 26 160 78" fill="none" stroke="rgba(0,0,0,0.30)" stroke-width="3.5" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
 
 <!-- MÉTRICAS (cifras reales según Priscila) -->
 <section class="stats-section" id="stats">
@@ -952,7 +1215,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   <div class="foot-waves"><span></span><span></span><span></span></div>
   <div class="foot-grid">
     <div class="foot-brand">
-      <img src="assets/logo/laestampa-logo-real.jpg" alt="La Estampa Textil"/>
+      <img src="assets/logo/laestampa-logo-transparent.png" alt="La Estampa Textil"/>
       <p>Producción textil con oficio propio en Santiago. Sublimación, DTF, bordado y confección para agencias, marcas y productoras que necesitan textil con control de tiempos y calidad.</p>
     </div>
     <div class="foot-col">
@@ -1045,13 +1308,222 @@ window.addEventListener('DOMContentLoaded', () => {
     lastY = y;
   }, { passive: true });
 
-  // Tryon chip selector
-  document.querySelectorAll('.tryon-chip').forEach(chip => {
-    chip.addEventListener('click', () => {
-      document.querySelectorAll('.tryon-chip').forEach(c => c.classList.remove('active'));
-      chip.classList.add('active');
+  // === TRY-ON · interactive widget ===
+  (function tryonWidget(){
+    const stage = document.getElementById('tryonStage');
+    if (!stage) return;
+    const garmentSlot = document.getElementById('tryonGarment');
+    const logoLayer = document.getElementById('tryonLogoLayer');
+    const logoImg = document.getElementById('tryonLogoImg');
+    const emptyState = document.getElementById('tryonEmpty');
+    const fileInput = document.getElementById('tryonFile');
+    const uploadBox = document.getElementById('tryonUpload');
+    const uploadText = document.getElementById('uploadText');
+    const uploadClear = document.getElementById('uploadClear');
+    const garmentBtns = document.querySelectorAll('.tryon-garm-btn');
+    const colorBtns = document.querySelectorAll('.tryon-color-btn');
+    const sizeRange = document.getElementById('tryonSize');
+    const dlBtn = document.getElementById('tryonDownload');
+    const shareBtn = document.getElementById('tryonShare');
+
+    const state = {
+      garment: 'tshirt',
+      color: '#FFFFFF',
+      colorLight: true,
+      size: 32,
+      logoUrl: null,
+      logoName: null,
+      pos: { x: 50, y: 38 } // % within stage
+    };
+
+    // garment slot SVG
+    function renderGarment() {
+      garmentSlot.style.color = state.color;
+      garmentSlot.innerHTML = '<svg viewBox="0 0 240 280" xmlns="http://www.w3.org/2000/svg"><use href="#g-' + state.garment + '"/></svg>';
+    }
+
+    // logo position by garment
+    function logoDefaultPos() {
+      switch (state.garment) {
+        case 'cap':    return { x: 50, y: 50, max: 22 };
+        case 'bag':    return { x: 50, y: 52, max: 38 };
+        case 'hoodie': return { x: 50, y: 36, max: 32 };
+        default:       return { x: 50, y: 38, max: 34 };
+      }
+    }
+
+    function updateLogoLayer() {
+      if (!state.logoUrl) { logoLayer.style.display = 'none'; emptyState.classList.remove('hidden'); return; }
+      logoLayer.style.display = 'grid';
+      emptyState.classList.add('hidden');
+      const def = logoDefaultPos();
+      const sizePct = Math.min(state.size, def.max + 18);
+      logoLayer.style.width = sizePct + '%';
+      logoLayer.style.left = state.pos.x + '%';
+      logoLayer.style.top  = state.pos.y + '%';
+      logoLayer.style.transform = 'translate(-50%, -50%)';
+      // mix-blend so logo "se imprime" sobre la prenda según luz/oscuridad
+      logoImg.style.mixBlendMode = state.colorLight ? 'normal' : 'screen';
+      logoImg.style.filter = state.colorLight ? 'drop-shadow(0 2px 4px rgba(0,0,0,0.18))' : 'drop-shadow(0 1px 2px rgba(0,0,0,0.4))';
+    }
+
+    function setGarment(g) {
+      state.garment = g;
+      garmentBtns.forEach(b => b.classList.toggle('active', b.dataset.garment === g));
+      const def = logoDefaultPos();
+      state.pos = { x: def.x, y: def.y };
+      renderGarment();
+      updateLogoLayer();
+    }
+    function setColor(c, light) {
+      state.color = c;
+      state.colorLight = !!light;
+      colorBtns.forEach(b => b.classList.toggle('active', b.dataset.color === c));
+      renderGarment();
+      updateLogoLayer();
+    }
+
+    garmentBtns.forEach(b => b.addEventListener('click', () => setGarment(b.dataset.garment)));
+    colorBtns.forEach(b => b.addEventListener('click', () => setColor(b.dataset.color, b.dataset.light === '1')));
+    sizeRange.addEventListener('input', e => { state.size = Number(e.target.value); updateLogoLayer(); });
+
+    function handleFile(file) {
+      if (!file) return;
+      if (file.size > 5 * 1024 * 1024) { alert('Logo demasiado grande (máx 5MB).'); return; }
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        state.logoUrl = ev.target.result;
+        state.logoName = file.name;
+        logoImg.src = state.logoUrl;
+        uploadBox.classList.add('has-file');
+        uploadText.innerHTML = '<strong style="display:block; color:var(--ink); font-weight:600;">' + file.name + '</strong><small>Haz click para cambiar</small>';
+        updateLogoLayer();
+      };
+      reader.readAsDataURL(file);
+    }
+    fileInput.addEventListener('change', e => handleFile(e.target.files[0]));
+    uploadClear.addEventListener('click', (e) => {
+      e.preventDefault(); e.stopPropagation();
+      state.logoUrl = null; state.logoName = null;
+      fileInput.value = '';
+      uploadBox.classList.remove('has-file');
+      uploadText.innerHTML = 'Subir logo (PNG, SVG, JPG)<small>Hasta 5MB · arrastra o haz click</small>';
+      updateLogoLayer();
     });
-  });
+
+    // Drag-and-drop in upload box
+    ['dragover', 'dragenter'].forEach(evt => uploadBox.addEventListener(evt, e => { e.preventDefault(); uploadBox.style.borderColor = 'var(--turquoise)'; }));
+    ['dragleave', 'drop'].forEach(evt => uploadBox.addEventListener(evt, e => { e.preventDefault(); uploadBox.style.borderColor = ''; }));
+    uploadBox.addEventListener('drop', e => { e.preventDefault(); if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); });
+
+    // Drag logo on stage (desktop + touch)
+    let dragging = false, dragOffset = {x:0, y:0};
+    function pointerDown(e) {
+      if (!state.logoUrl) return;
+      dragging = true;
+      logoLayer.style.cursor = 'grabbing';
+      const r = stage.getBoundingClientRect();
+      const p = e.touches ? e.touches[0] : e;
+      const layerR = logoLayer.getBoundingClientRect();
+      const cx = layerR.left + layerR.width/2;
+      const cy = layerR.top + layerR.height/2;
+      dragOffset = { x: p.clientX - cx, y: p.clientY - cy };
+      e.preventDefault();
+    }
+    function pointerMove(e) {
+      if (!dragging) return;
+      const p = e.touches ? e.touches[0] : e;
+      const r = stage.getBoundingClientRect();
+      const px = ((p.clientX - dragOffset.x) - r.left) / r.width * 100;
+      const py = ((p.clientY - dragOffset.y) - r.top) / r.height * 100;
+      state.pos = { x: Math.max(10, Math.min(90, px)), y: Math.max(10, Math.min(90, py)) };
+      updateLogoLayer();
+      e.preventDefault();
+    }
+    function pointerUp() { dragging = false; logoLayer.style.cursor = 'grab'; }
+    logoLayer.addEventListener('mousedown', pointerDown);
+    window.addEventListener('mousemove', pointerMove);
+    window.addEventListener('mouseup', pointerUp);
+    logoLayer.addEventListener('touchstart', pointerDown, {passive:false});
+    window.addEventListener('touchmove', pointerMove, {passive:false});
+    window.addEventListener('touchend', pointerUp);
+
+    // Export to PNG via canvas
+    async function exportPNG() {
+      const W = 1200, H = 1200;
+      const c = document.createElement('canvas');
+      c.width = W; c.height = H;
+      const ctx = c.getContext('2d');
+      // bg crudo
+      ctx.fillStyle = '#FAF6EE';
+      ctx.fillRect(0, 0, W, H);
+
+      // garment SVG → image
+      const svgEl = garmentSlot.querySelector('svg');
+      if (!svgEl) return null;
+      // Inline use → fetch the referenced symbol
+      const symbol = document.getElementById('g-' + state.garment);
+      const symbolHTML = symbol ? symbol.innerHTML : '';
+      const vb = symbol ? symbol.getAttribute('viewBox') : '0 0 240 280';
+      const svgString = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="${W}" height="${H}" preserveAspectRatio="xMidYMid meet"><g style="color:${state.color}; fill:currentColor;">${symbolHTML}</g></svg>`;
+      const svgBlob = new Blob([svgString], { type: 'image/svg+xml' });
+      const url = URL.createObjectURL(svgBlob);
+      const img = new Image();
+      await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = url; });
+      // Draw garment centered (max 0.78 of canvas)
+      const gAspect = (vb.split(' ')[2] / vb.split(' ')[3]) || 1;
+      let gW = W * 0.78, gH = gW / gAspect;
+      if (gH > H * 0.78) { gH = H * 0.78; gW = gH * gAspect; }
+      ctx.drawImage(img, (W-gW)/2, (H-gH)/2, gW, gH);
+      URL.revokeObjectURL(url);
+
+      // Draw logo
+      if (state.logoUrl) {
+        const lImg = new Image();
+        lImg.crossOrigin = 'anonymous';
+        await new Promise((res, rej) => { lImg.onload = res; lImg.onerror = rej; lImg.src = state.logoUrl; });
+        const def = logoDefaultPos();
+        const sizePct = Math.min(state.size, def.max + 18);
+        const maxLogoW = W * (sizePct / 100);
+        const lAspect = lImg.naturalWidth / lImg.naturalHeight;
+        let lW = maxLogoW, lH = lW / lAspect;
+        if (lH > maxLogoW) { lH = maxLogoW; lW = lH * lAspect; }
+        const cx = W * (state.pos.x / 100);
+        const cy = H * (state.pos.y / 100);
+        ctx.globalCompositeOperation = state.colorLight ? 'source-over' : 'screen';
+        ctx.drawImage(lImg, cx - lW/2, cy - lH/2, lW, lH);
+        ctx.globalCompositeOperation = 'source-over';
+      }
+
+      // Watermark
+      ctx.fillStyle = 'rgba(42,40,38,0.40)';
+      ctx.font = '600 22px Geist, Inter, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('Preview · La Estampa Textil', W - 32, H - 28);
+
+      return c.toDataURL('image/png');
+    }
+
+    dlBtn.addEventListener('click', async () => {
+      if (!state.logoUrl) { alert('Sube tu logo primero para descargar el preview.'); return; }
+      const data = await exportPNG();
+      if (!data) return;
+      const a = document.createElement('a');
+      a.href = data;
+      a.download = `laestampa-preview-${state.garment}.png`;
+      a.click();
+    });
+
+    shareBtn.addEventListener('click', () => {
+      const summary = `Hola La Estampa, tengo un mockup armado:%0A• Prenda: ${ {tshirt:'Polera',hoodie:'Hoodie',cap:'Cap',bag:'Bolsa'}[state.garment] }%0A• Color: ${state.color}%0A• Logo: ${state.logoName || 'pendiente'}%0AMe gustaría cotizar.`;
+      window.open(`https://wa.me/56000000000?text=${summary}`, '_blank', 'noopener');
+    });
+
+    // init
+    setGarment('tshirt');
+    setColor('#FFFFFF', true);
+    updateLogoLayer();
+  })();
 
 });
 </script>
